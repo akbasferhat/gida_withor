@@ -7,6 +7,7 @@ from frappe.utils import now_datetime
 
 from .withor.client import WithorAPIError, WithorClient, WithorError
 from .withor.freshness import DEFAULT_STALE_THRESHOLD_SECONDS, position_status
+from .withor.mapping import record_values
 from .withor.models import VehiclePosition
 
 DOCTYPE = "Arac Konumu"
@@ -44,10 +45,17 @@ def sync_positions(settings) -> dict:
 
 	synced_at = now_datetime()
 	counts = {"Canlı": 0, "Eski": 0, "Konum yok": 0}
-	for pos in resp.data.vehicles:
-		status = position_status(pos, threshold)
-		counts[status] += 1
-		_upsert(pos, status, synced_at)
+	try:
+		for pos in resp.data.vehicles:
+			status = position_status(pos, threshold)
+			counts[status] += 1
+			_upsert(pos, status, synced_at)
+	except Exception as e:
+		# Hata yutulmaz: Error Log'a ve ayarlar ekranına yazılır, sonra yükseltilir
+		frappe.db.rollback()
+		request_id = getattr(resp, "request_id", None)
+		_record_error(settings, f"[kayit_hatasi] {e}"[:140], request_id, frappe.get_traceback())
+		raise
 
 	settings.db_set(
 		{
@@ -64,19 +72,8 @@ def sync_positions(settings) -> dict:
 
 
 def _upsert(pos: VehiclePosition, status: str, synced_at):
-	values = {
-		"vehicle_uikey": pos.vehicle_uikey,
-		"vehicle_name": pos.name,
-		"plate": pos.plate,
-		"branch_uikey": pos.branch_uikey,
-		"latitude": pos.lat,
-		"longitude": pos.lng,
-		"location_timestamp": pos.location_timestamp.replace(tzinfo=None) if pos.location_timestamp else None,
-		"age_seconds": pos.age_seconds,
-		"source": pos.source,
-		"durum": status,
-		"last_sync": synced_at,
-	}
+	exists = bool(frappe.db.exists(DOCTYPE, pos.device_uikey))
+	values = record_values(pos, status, synced_at, exists=exists)
 	if pos.plate:
 		vehicle = frappe.db.get_value("Vehicle", {"license_plate": pos.plate}, "name") or (
 			pos.plate if frappe.db.exists("Vehicle", pos.plate) else None
@@ -84,11 +81,7 @@ def _upsert(pos: VehiclePosition, status: str, synced_at):
 		if vehicle:
 			values["vehicle"] = vehicle
 
-	if frappe.db.exists(DOCTYPE, pos.device_uikey):
-		# Konum yoksa son bilinen koordinatı silme; yalnızca durumu güncelle
-		if not pos.has_location:
-			for k in ("latitude", "longitude", "location_timestamp"):
-				values.pop(k)
+	if exists:
 		frappe.db.set_value(DOCTYPE, pos.device_uikey, values, update_modified=False)
 	else:
 		doc = frappe.get_doc({"doctype": DOCTYPE, "device_uikey": pos.device_uikey, **values})
