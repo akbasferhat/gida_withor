@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import frappe
+import frappe.permissions
 from frappe import _
 from frappe.utils import cstr, strip_html
 
@@ -15,7 +16,11 @@ def _belge(doctype: str, name: str):
 	if doctype not in PORTAL_DOCTYPES or not name:
 		raise frappe.PermissionError
 	doc = frappe.get_doc(doctype, name)
-	if not (doc.has_permission("read") or frappe.has_website_permission(doc)):
+	# Önce portal yetkisi; panel izni sessiz kontrol edilir (bayiye "izin yok" penceresi basılmasın)
+	if not (
+		frappe.has_website_permission(doc)
+		or frappe.permissions.has_permission(doctype, "read", doc, print_logs=False)
+	):
 		raise frappe.PermissionError
 	return doc
 
