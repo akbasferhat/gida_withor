@@ -1,0 +1,39 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-14 16:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["reference_doctype", "reference_name", "customer", "column_break_a", "sender_type", "sender", "sender_name", "section_mesaj", "message"],
+ "fields": [
+  {"fieldname": "reference_doctype", "fieldtype": "Link", "label": "Belge Türü", "options": "DocType", "reqd": 1, "in_list_view": 1, "read_only": 1},
+  {"fieldname": "reference_name", "fieldtype": "Dynamic Link", "label": "Belge", "options": "reference_doctype", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1, "read_only": 1},
+  {"fieldname": "customer", "fieldtype": "Link", "label": "Müşteri", "options": "Customer", "in_standard_filter": 1, "read_only": 1},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"fieldname": "sender_type", "fieldtype": "Select", "label": "Gönderen Tarafı", "options": "Bayi\nFirma", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1, "read_only": 1},
+  {"fieldname": "sender", "fieldtype": "Link", "label": "Gönderen", "options": "User", "read_only": 1},
+  {"fieldname": "sender_name", "fieldtype": "Data", "label": "Gönderen Adı", "read_only": 1},
+  {"fieldname": "section_mesaj", "fieldtype": "Section Break"},
+  {"fieldname": "message", "fieldtype": "Small Text", "label": "Mesaj", "reqd": 1, "read_only": 1}
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 16:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gida Withor",
+ "name": "Portal Mesaji",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "delete": 1, "report": 1, "export": 1},
+  {"role": "Sales Manager", "read": 1, "report": 1},
+  {"role": "Sales User", "read": 1, "report": 1},
+  {"role": "Accounts User", "read": 1, "report": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "reference_name",
+ "track_changes": 0
+}
