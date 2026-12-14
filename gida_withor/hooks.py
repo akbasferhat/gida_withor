@@ -13,3 +13,14 @@ scheduler_events = {
 		"* * * * *": ["gida_withor.sync.scheduled_sync"],
 	},
 }
+
+# /desk uygulama ızgarasında "Operasyon" kutucuğu (karşılama sayfası)
+add_to_apps_screen = [
+	{
+		"name": "gida_withor",
+		"logo": "/assets/gida_withor/images/operasyon.svg",
+		"title": "Operasyon",
+		"route": "/desk/operasyon",
+		"has_permission": "gida_withor.api.has_app_permission",
+	}
+]

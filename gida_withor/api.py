@@ -21,3 +21,7 @@ def get_positions():
 		"server_now": frappe.utils.now(),
 		"can_sync": "System Manager" in frappe.get_roles(),
 	}
+
+
+def has_app_permission():
+	return frappe.session.user != "Guest" and frappe.get_cached_value("User", frappe.session.user, "user_type") == "System User"
