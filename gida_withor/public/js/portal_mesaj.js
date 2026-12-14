@@ -15,6 +15,8 @@
 	};
 
 	function kur() {
+		// Yalnızca belge gerçekten açıldıysa (izin/hata sayfasında değil)
+		if (!document.querySelector(".indicator-container, .order-items, .order-item-table")) return;
 		const hedef = document.querySelector(".page_content") || document.querySelector("main") || document.body;
 		const kutu = document.createElement("div");
 		kutu.className = "gw-mesaj mt-5";
