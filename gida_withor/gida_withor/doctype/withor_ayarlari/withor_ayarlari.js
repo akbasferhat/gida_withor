@@ -19,6 +19,6 @@ frappe.ui.form.on("WiTHOR Ayarlari", {
 				frm.reload_doc();
 			});
 		});
-		frm.add_custom_button(__("Haritada Göster"), () => frappe.set_route("List", "Arac Konumu", "Map"));
+		frm.add_custom_button(__("Haritada Göster"), () => frappe.set_route("arac-haritasi"));
 	},
 });

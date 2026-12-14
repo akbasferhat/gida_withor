@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import frappe
 from frappe.utils import now_datetime
+from frappe.utils.data import convert_utc_to_system_timezone
 
 from .withor.client import WithorAPIError, WithorClient, WithorError
 from .withor.freshness import DEFAULT_STALE_THRESHOLD_SECONDS, position_status
@@ -74,7 +75,11 @@ def sync_positions(settings) -> dict:
 def _upsert(pos: VehiclePosition, status: str, synced_at):
 	exists = bool(frappe.db.exists(DOCTYPE, pos.device_uikey))
 	values = record_values(pos, status, synced_at, exists=exists)
-	if pos.plate:
+	if values.get("location_timestamp") and pos.location_timestamp.tzinfo:
+		# API UTC verir; ERPNext tarihleri sistem saat diliminde tutar
+		values["location_timestamp"] = convert_utc_to_system_timezone(pos.location_timestamp).replace(tzinfo=None)
+	if pos.plate and not (exists and frappe.db.get_value(DOCTYPE, pos.device_uikey, "vehicle")):
+		# Elle yapılmış eşleştirme ezilmez
 		vehicle = frappe.db.get_value("Vehicle", {"license_plate": pos.plate}, "name") or (
 			pos.plate if frappe.db.exists("Vehicle", pos.plate) else None
 		)

@@ -24,36 +24,149 @@
   "branch_uikey"
  ],
  "fields": [
-  {"fieldname": "durum", "fieldtype": "Select", "label": "Durum", "options": "Canlı\nEski\nKonum yok", "in_list_view": 1, "in_standard_filter": 1, "read_only": 1},
-  {"fieldname": "plate", "fieldtype": "Data", "label": "Plaka", "in_list_view": 1, "in_standard_filter": 1, "read_only": 1},
-  {"fieldname": "vehicle_name", "fieldtype": "Data", "label": "Araç Adı", "in_list_view": 1, "read_only": 1},
-  {"fieldname": "vehicle", "fieldtype": "Link", "label": "ERPNext Aracı", "options": "Vehicle", "read_only": 1},
-  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
-  {"fieldname": "source", "fieldtype": "Select", "label": "Kaynak", "options": "realtime\nhistory\nnone", "read_only": 1},
-  {"fieldname": "location_timestamp", "fieldtype": "Datetime", "label": "Konum Zamanı (UTC)", "in_list_view": 1, "read_only": 1},
-  {"fieldname": "age_seconds", "fieldtype": "Int", "label": "Konum Yaşı (sn)", "read_only": 1},
-  {"fieldname": "last_sync", "fieldtype": "Datetime", "label": "Son Senkron", "read_only": 1},
-  {"fieldname": "section_konum", "fieldtype": "Section Break", "label": "Konum"},
-  {"fieldname": "latitude", "fieldtype": "Float", "label": "Enlem", "precision": "6", "read_only": 1},
-  {"fieldname": "longitude", "fieldtype": "Float", "label": "Boylam", "precision": "6", "read_only": 1},
-  {"fieldname": "section_kimlik", "fieldtype": "Section Break", "label": "WiTHOR Kimlikleri", "collapsible": 1},
-  {"fieldname": "device_uikey", "fieldtype": "Data", "label": "Cihaz (deviceUikey)", "reqd": 1, "unique": 1, "read_only": 1},
-  {"fieldname": "vehicle_uikey", "fieldtype": "Data", "label": "Araç (vehicleUikey)", "read_only": 1, "search_index": 1},
-  {"fieldname": "branch_uikey", "fieldtype": "Data", "label": "Şube (branchUikey)", "read_only": 1}
+  {
+   "fieldname": "durum",
+   "fieldtype": "Select",
+   "label": "Durum",
+   "options": "Canlı\nEski\nKonum yok",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "plate",
+   "fieldtype": "Data",
+   "label": "Plaka",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicle_name",
+   "fieldtype": "Data",
+   "label": "Araç Adı",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "ERPNext Aracı",
+   "options": "Vehicle",
+   "description": "Plaka ERPNext Araç kaydıyla aynıysa otomatik eşleşir; değilse buradan elle seçin."
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Kaynak",
+   "options": "realtime\nhistory\nnone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Konum Zamanı (UTC)",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "age_seconds",
+   "fieldtype": "Int",
+   "label": "Konum Yaşı (sn)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync",
+   "fieldtype": "Datetime",
+   "label": "Son Senkron",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_konum",
+   "fieldtype": "Section Break",
+   "label": "Konum"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Enlem",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Boylam",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_kimlik",
+   "fieldtype": "Section Break",
+   "label": "WiTHOR Kimlikleri",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "device_uikey",
+   "fieldtype": "Data",
+   "label": "Cihaz (deviceUikey)",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicle_uikey",
+   "fieldtype": "Data",
+   "label": "Araç (vehicleUikey)",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "branch_uikey",
+   "fieldtype": "Data",
+   "label": "Şube (branchUikey)",
+   "read_only": 1
+  }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 13:30:00.000000",
+ "modified": "2026-12-14 15:45:00.000000",
  "modified_by": "Administrator",
  "module": "Gida Withor",
  "name": "Arac Konumu",
  "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
-  {"role": "System Manager", "read": 1, "write": 1, "delete": 1, "report": 1, "export": 1, "print": 1, "email": 1, "share": 1},
-  {"role": "Stock Manager", "read": 1, "report": 1},
-  {"role": "Stock User", "read": 1, "report": 1},
-  {"role": "Sales Manager", "read": 1, "report": 1}
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1
+  }
  ],
  "sort_field": "plate",
  "sort_order": "ASC",
