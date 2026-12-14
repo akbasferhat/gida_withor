@@ -52,7 +52,7 @@ class AracHaritasi {
 			.ah-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 			.ah-bar{font-size:12px;color:var(--text-muted);margin:0 0 8px}
 			.ah-bar .err{color:var(--red-600)}
-			.ah-pin{display:flex;align-items:center;gap:4px;background:#fff;border:2px solid;border-radius:12px;
+			.ah-pin{display:inline-flex;width:max-content;align-items:center;gap:4px;background:#fff;border:2px solid;border-radius:12px;
 				padding:1px 7px;font:600 11px/16px var(--font-stack);white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 			.ah-pop td{padding:2px 8px 2px 0;vertical-align:top}
 			.ah-pop td:first-child{color:#6b7280}
@@ -152,6 +152,7 @@ class AracHaritasi {
 				className: "",
 				html: `<div class="ah-pin" style="border-color:${RENK[v.durum]};color:${RENK[v.durum]}">
 					<span class="ah-dot" style="background:${RENK[v.durum]};margin:0"></span>${frappe.utils.escape_html(v.plate || v.vehicle_name || "?")}</div>`,
+				iconSize: null,
 				iconAnchor: [10, 10],
 			});
 			if (!m) {
