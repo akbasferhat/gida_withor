@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 13:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "base_url",
+  "stale_threshold_seconds",
+  "column_break_b",
+  "last_sync",
+  "last_result",
+  "last_error",
+  "last_request_id"
+ ],
+ "fields": [
+  {"fieldname": "enabled", "fieldtype": "Check", "label": "Senkron Açık", "default": "1", "description": "Açıkken konumlar dakikada bir WiTHOR'dan çekilir. API anahtarı sunucudaki WITHOR_API_KEY ortam değişkeninden okunur."},
+  {"fieldname": "base_url", "fieldtype": "Data", "label": "API Adresi", "default": "https://api.withor.io"},
+  {"fieldname": "stale_threshold_seconds", "fieldtype": "Int", "label": "Eski Konum Eşiği (sn)", "default": "300", "description": "Konum yaşı bu süreyi aşarsa 'Eski' olarak işaretlenir."},
+  {"fieldname": "column_break_b", "fieldtype": "Column Break"},
+  {"fieldname": "last_sync", "fieldtype": "Datetime", "label": "Son Başarılı Senkron", "read_only": 1},
+  {"fieldname": "last_result", "fieldtype": "Data", "label": "Son Sonuç", "read_only": 1},
+  {"fieldname": "last_error", "fieldtype": "Small Text", "label": "Son Hata", "read_only": 1},
+  {"fieldname": "last_request_id", "fieldtype": "Data", "label": "Son Hata X-Request-Id", "read_only": 1, "description": "WiTHOR destek talebinde bu değer istenir."}
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-14 13:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gida Withor",
+ "name": "WiTHOR Ayarlari",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "print": 1, "email": 1, "share": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
